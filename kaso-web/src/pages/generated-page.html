@@ -1,0 +1,573 @@
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaso — Dashboard jurídico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+</head>
+<body class="min-h-screen antialiased selection:bg-neutral-900 selection:text-white bg-neutral-50 text-neutral-900">
+  <div class="min-h-screen lg:flex">
+    <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:border-r lg:border-neutral-200 lg:bg-white">
+      <div class="border-b px-6 py-5 border-neutral-200">
+        <div class="flex items-center gap-3">
+          <div class="rounded-2xl border px-3 py-2 shadow-sm border-neutral-200 bg-white">
+            <span class="text-sm font-semibold uppercase tracking-tight text-neutral-950">Kaso</span>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-neutral-950">Operación jurídica</p>
+            <p class="text-xs text-neutral-500">Panel principal</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 px-4 py-5">
+        <p class="px-3 text-xs font-medium uppercase tracking-wide text-neutral-400">Navegación</p>
+        <nav class="mt-3 space-y-1">
+          <button class="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium bg-neutral-950 text-white">
+            <iconify-icon icon="solar:home-2-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+            Dashboard
+          </button>
+          <button class="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium text-neutral-600 hover:bg-neutral-100">
+            <iconify-icon icon="solar:case-round-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+            Casos
+          </button>
+          <button class="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium text-neutral-600 hover:bg-neutral-100">
+            <iconify-icon icon="solar:file-text-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+            Documentos
+          </button>
+          <button class="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium text-neutral-600 hover:bg-neutral-100">
+            <iconify-icon icon="solar:clipboard-check-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+            Revisiones
+          </button>
+          <button class="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-medium text-neutral-600 hover:bg-neutral-100">
+            <iconify-icon icon="solar:chart-2-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+            Reportes
+          </button>
+        </nav>
+
+        <p class="mt-8 px-3 text-xs font-medium uppercase tracking-wide text-neutral-400">Equipo</p>
+        <div class="mt-3 space-y-2">
+          <div class="flex items-center justify-between rounded-2xl border px-4 py-3 border-neutral-200 bg-neutral-50">
+            <div>
+              <p class="text-sm font-medium text-neutral-900">Jurídico</p>
+              <p class="text-xs text-neutral-500">12 usuarios activos</p>
+            </div>
+            <span class="rounded-full px-2.5 py-1 text-xs font-medium bg-emerald-100 text-emerald-700">Online</span>
+          </div>
+          <div class="flex items-center justify-between rounded-2xl border px-4 py-3 border-neutral-200 bg-neutral-50">
+            <div>
+              <p class="text-sm font-medium text-neutral-900">Mesa de entrada</p>
+              <p class="text-xs text-neutral-500">8 usuarios activos</p>
+            </div>
+            <span class="rounded-full px-2.5 py-1 text-xs font-medium bg-neutral-200 text-neutral-700">Idle</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t p-4 border-neutral-200">
+        <div class="rounded-2xl border p-4 border-neutral-200 bg-neutral-50">
+          <div class="flex items-start gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl ring-1 bg-white ring-neutral-200">
+              <iconify-icon icon="solar:cpu-bolt-linear" width="20" height="20" style="stroke-width:1.5;"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-neutral-950">Extracción activa</p>
+              <p class="mt-1 text-xs leading-5 text-neutral-500">18 documentos en análisis y 4 casos listos para revisión.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1">
+      <header class="sticky top-0 z-40 border-b backdrop-blur border-neutral-200/80 bg-white/90">
+        <div class="flex sm:px-6 lg:px-8 max-w-[120rem] mr-auto ml-auto pt-4 pr-4 pb-4 pl-4 items-center justify-between">
+          <div class="flex items-center gap-3">
+            <button class="inline-flex h-10 w-10 items-center justify-center rounded-2xl border lg:hidden border-neutral-200 bg-white text-neutral-700">
+              <iconify-icon icon="solar:hamburger-menu-linear" width="20" height="20" style="stroke-width:1.5;"></iconify-icon>
+            </button>
+            <div class="">
+              <h1 class="text-2xl font-semibold tracking-tight text-neutral-950">Dashboard de expedientes</h1>
+              <p class="text-sm text-neutral-500">Vista unificada de casos, documentos y estados operativos</p>
+            </div>
+          </div>
+
+          <div class="hidden items-center gap-3 md:flex">
+            <button class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium shadow-sm transition border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50">
+              <iconify-icon icon="solar:magnifer-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+              Buscar
+            </button>
+            <button class="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium shadow-sm transition border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50">
+              <iconify-icon icon="solar:filter-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+              Filtros
+            </button>
+            <button class="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium shadow-sm transition bg-neutral-950 text-white hover:bg-neutral-800">
+              <iconify-icon icon="solar:upload-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+              Subir PDF
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-[120rem] px-4 py-6 sm:px-6 lg:px-8">
+        <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="rounded-3xl border p-5 shadow-sm border-neutral-200 bg-white">
+            <p class="text-xs font-medium text-neutral-500">Casos activos</p>
+            <div class="mt-2 flex items-end justify-between">
+              <p class="text-3xl font-semibold tracking-tight text-neutral-950">342</p>
+              <span class="rounded-full px-2.5 py-1 text-xs font-medium bg-emerald-50 text-emerald-700">+8.2%</span>
+            </div>
+            <div class="mt-4 h-2 rounded-full bg-neutral-100">
+              <div class="h-2 w-9/12 rounded-full bg-neutral-900"></div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border p-5 shadow-sm border-neutral-200 bg-white">
+            <p class="text-xs font-medium text-neutral-500">En revisión</p>
+            <div class="mt-2 flex items-end justify-between">
+              <p class="text-3xl font-semibold tracking-tight text-neutral-950">46</p>
+              <span class="rounded-full px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-700">Prioridad</span>
+            </div>
+            <div class="mt-4 h-2 rounded-full bg-amber-100">
+              <div class="h-2 w-7/12 rounded-full bg-amber-500"></div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border p-5 shadow-sm border-neutral-200 bg-white">
+            <p class="text-xs font-medium text-neutral-500">PDFs hoy</p>
+            <div class="mt-2 flex items-end justify-between">
+              <p class="text-3xl font-semibold tracking-tight text-neutral-950">128</p>
+              <span class="rounded-full px-2.5 py-1 text-xs font-medium bg-sky-50 text-sky-700">+24</span>
+            </div>
+            <div class="mt-4 h-2 rounded-full bg-sky-100">
+              <div class="h-2 w-8/12 rounded-full bg-sky-600"></div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border p-5 shadow-sm border-neutral-200 bg-white">
+            <p class="text-xs font-medium text-neutral-500">Cerrados</p>
+            <div class="mt-2 flex items-end justify-between">
+              <p class="text-3xl font-semibold tracking-tight text-neutral-950">1.2k</p>
+              <span class="rounded-full px-2.5 py-1 text-xs font-medium bg-neutral-100 text-neutral-700">Mes actual</span>
+            </div>
+            <div class="mt-4 h-2 rounded-full bg-emerald-100">
+              <div class="h-2 w-10/12 rounded-full bg-emerald-600"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-6 grid gap-6 xl:grid-cols-12">
+          <div class="xl:col-span-8 space-y-6">
+            <div class="rounded-3xl border shadow-sm border-neutral-200 bg-white">
+              <div class="border-b px-5 py-4 sm:px-6 border-neutral-200">
+                <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                  <div>
+                    <h2 class="text-lg font-semibold text-neutral-950">Tabla de casos</h2>
+                    <p class="mt-1 text-sm text-neutral-600">Expedientes recientes con estado, responsable y actividad</p>
+                  </div>
+                  <div class="inline-flex rounded-2xl border p-1 border-neutral-200 bg-neutral-50">
+                    <button class="rounded-xl px-3 py-2 text-xs font-medium shadow-sm bg-white text-neutral-900">Todos</button>
+                    <button class="rounded-xl px-3 py-2 text-xs font-medium text-neutral-500">Activos</button>
+                    <button class="rounded-xl px-3 py-2 text-xs font-medium text-neutral-500">Cerrados</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="min-w-full">
+                  <thead>
+                    <tr class="border-b text-left border-neutral-200 bg-neutral-50">
+                      <th class="px-5 py-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Expediente</th>
+                      <th class="px-5 py-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Carátula</th>
+                      <th class="px-5 py-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Estado</th>
+                      <th class="px-5 py-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Responsable</th>
+                      <th class="px-5 py-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Última actividad</th>
+                      <th class="px-5 py-3 text-xs font-medium uppercase tracking-wide text-neutral-500">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-neutral-200">
+                    <tr class="bg-white">
+                      <td class="px-5 py-4">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01482</p>
+                        <p class="mt-1 text-xs text-neutral-500">Civil y Comercial</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">María Rodríguez c/ Seguros del Sur</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <span class="rounded-full border px-2.5 py-1 text-xs font-medium border-amber-200 bg-amber-50 text-amber-700">EN_REVISION</span>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Camila Torres</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Hace 14 min</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <button class="rounded-xl border px-3 py-2 text-xs font-medium border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50">Ver detalle</button>
+                      </td>
+                    </tr>
+
+                    <tr class="bg-white">
+                      <td class="px-5 py-4">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01451</p>
+                        <p class="mt-1 text-xs text-neutral-500">Ejecutivo</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Pérez Hermanos SRL s/ Cobro ejecutivo</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <span class="rounded-full border px-2.5 py-1 text-xs font-medium border-sky-200 bg-sky-50 text-sky-700">EN_GESTION</span>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Sofía Núñez</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Hace 32 min</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <button class="rounded-xl border px-3 py-2 text-xs font-medium border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50">Ver detalle</button>
+                      </td>
+                    </tr>
+
+                    <tr class="bg-white">
+                      <td class="px-5 py-4">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01412</p>
+                        <p class="mt-1 text-xs text-neutral-500">Daños y perjuicios</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Gómez Laura s/ Daños y perjuicios</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <span class="rounded-full border px-2.5 py-1 text-xs font-medium border-neutral-200 bg-neutral-100 text-neutral-700">INGRESADO</span>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Mesa de entrada</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Hace 1 h</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <button class="rounded-xl border px-3 py-2 text-xs font-medium border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50">Ver detalle</button>
+                      </td>
+                    </tr>
+
+                    <tr class="bg-white">
+                      <td class="px-5 py-4">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01377</p>
+                        <p class="mt-1 text-xs text-neutral-500">Mediación</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Consorcio Belgrano 214 s/ Mediación</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <span class="rounded-full border px-2.5 py-1 text-xs font-medium border-emerald-200 bg-emerald-50 text-emerald-700">CERRADO</span>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Lucía Ferreyra</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <p class="text-sm text-neutral-800">Ayer</p>
+                      </td>
+                      <td class="px-5 py-4">
+                        <button class="rounded-xl border px-3 py-2 text-xs font-medium border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50">Ver detalle</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border shadow-sm border-neutral-200 bg-white">
+              <div class="border-b px-5 py-4 sm:px-6 border-neutral-200">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <h2 class="text-lg font-semibold text-neutral-950">Vista kanban por estados</h2>
+                    <p class="mt-1 text-sm text-neutral-600">Seguimiento visual del pipeline operativo</p>
+                  </div>
+                  <button class="rounded-xl border px-3 py-2 text-xs font-medium border-neutral-200 bg-neutral-50 text-neutral-700 hover:bg-white">Actualizar vista</button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto p-5 sm:p-6">
+                <div class="grid min-w-[64rem] gap-4 lg:grid-cols-4">
+                  <div class="rounded-3xl border p-4 border-neutral-200 bg-neutral-50">
+                    <div class="mb-4 flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-medium text-neutral-950">INGRESADO</p>
+                        <p class="text-xs text-neutral-500">18 casos</p>
+                      </div>
+                      <span class="rounded-full px-2.5 py-1 text-xs font-medium ring-1 bg-white text-neutral-700 ring-neutral-200">18</span>
+                    </div>
+
+                    <div class="space-y-3">
+                      <div class="rounded-2xl border p-4 shadow-sm border-neutral-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01412</p>
+                        <p class="mt-1 text-xs text-neutral-500">Gómez Laura s/ Daños y perjuicios</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Hace 1 h</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-neutral-100 text-neutral-700">Nuevo</span>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border p-4 shadow-sm border-neutral-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01406</p>
+                        <p class="mt-1 text-xs text-neutral-500">Funes Marta s/ Sucesión</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Hace 2 h</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-neutral-100 text-neutral-700">Auto</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-3xl border p-4 border-amber-200 bg-amber-50">
+                    <div class="mb-4 flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-medium text-neutral-950">EN_REVISION</p>
+                        <p class="text-xs text-neutral-500">46 casos</p>
+                      </div>
+                      <span class="rounded-full px-2.5 py-1 text-xs font-medium ring-1 bg-white text-amber-700 ring-amber-100">46</span>
+                    </div>
+
+                    <div class="space-y-3">
+                      <div class="rounded-2xl border p-4 shadow-sm border-amber-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01482</p>
+                        <p class="mt-1 text-xs text-neutral-500">María Rodríguez c/ Seguros del Sur</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Camila Torres</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-amber-50 text-amber-700">Validación</span>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border p-4 shadow-sm border-amber-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01471</p>
+                        <p class="mt-1 text-xs text-neutral-500">Soria Juan s/ Accidente laboral</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Tomás Vidal</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-amber-50 text-amber-700">Observado</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-3xl border p-4 border-sky-200 bg-sky-50">
+                    <div class="mb-4 flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-medium text-neutral-950">EN_GESTION</p>
+                        <p class="text-xs text-neutral-500">71 casos</p>
+                      </div>
+                      <span class="rounded-full px-2.5 py-1 text-xs font-medium ring-1 bg-white text-sky-700 ring-sky-100">71</span>
+                    </div>
+
+                    <div class="space-y-3">
+                      <div class="rounded-2xl border p-4 shadow-sm border-sky-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01451</p>
+                        <p class="mt-1 text-xs text-neutral-500">Pérez Hermanos SRL s/ Cobro ejecutivo</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Sofía Núñez</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-sky-50 text-sky-700">Audiencia</span>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border p-4 shadow-sm border-sky-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01429</p>
+                        <p class="mt-1 text-xs text-neutral-500">Banco Delta s/ Ejecución</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Lucía Ferreyra</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-sky-50 text-sky-700">En curso</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-3xl border p-4 border-emerald-200 bg-emerald-50">
+                    <div class="mb-4 flex items-center justify-between">
+                      <div>
+                        <p class="text-sm font-medium text-neutral-950">CERRADO</p>
+                        <p class="text-xs text-neutral-500">207 casos</p>
+                      </div>
+                      <span class="rounded-full px-2.5 py-1 text-xs font-medium ring-1 bg-white text-emerald-700 ring-emerald-100">207</span>
+                    </div>
+
+                    <div class="space-y-3">
+                      <div class="rounded-2xl border p-4 shadow-sm border-emerald-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01377</p>
+                        <p class="mt-1 text-xs text-neutral-500">Consorcio Belgrano 214 s/ Mediación</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Archivado</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-emerald-50 text-emerald-700">Finalizado</span>
+                        </div>
+                      </div>
+
+                      <div class="rounded-2xl border p-4 shadow-sm border-emerald-200 bg-white">
+                        <p class="text-sm font-medium text-neutral-950">EXP-2026-01344</p>
+                        <p class="mt-1 text-xs text-neutral-500">Ruiz Ana s/ Desalojo</p>
+                        <div class="mt-3 flex items-center justify-between">
+                          <span class="text-xs text-neutral-500">Hace 2 días</span>
+                          <span class="rounded-full px-2 py-1 text-xs font-medium bg-emerald-50 text-emerald-700">Cerrado</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="xl:col-span-4 space-y-6">
+            <div class="rounded-3xl border shadow-sm border-neutral-200 bg-white">
+              <div class="border-b px-5 py-4 border-neutral-200">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 class="text-lg font-semibold text-neutral-950">Detalle de expediente</h2>
+                    <p class="mt-1 text-sm text-neutral-600">Vista completa del caso seleccionado</p>
+                  </div>
+                  <span class="rounded-full border px-3 py-1 text-xs font-medium border-amber-200 bg-amber-50 text-amber-700">EN_REVISION</span>
+                </div>
+              </div>
+
+              <div class="p-5">
+                <div class="rounded-2xl border p-4 border-neutral-200 bg-neutral-50">
+                  <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Expediente</p>
+                  <h3 class="mt-2 text-xl font-semibold tracking-tight text-neutral-950">EXP-2026-01482</h3>
+                  <p class="mt-2 text-sm leading-6 text-neutral-600">María Rodríguez c/ Seguros del Sur</p>
+                </div>
+
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-2xl p-4 bg-neutral-50">
+                    <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Fuero</p>
+                    <p class="mt-1 text-sm font-medium text-neutral-900">Civil y Comercial</p>
+                  </div>
+                  <div class="rounded-2xl p-4 bg-neutral-50">
+                    <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Juzgado</p>
+                    <p class="mt-1 text-sm font-medium text-neutral-900">Juzgado N° 12</p>
+                  </div>
+                  <div class="rounded-2xl p-4 bg-neutral-50">
+                    <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Responsable</p>
+                    <p class="mt-1 text-sm font-medium text-neutral-900">Camila Torres</p>
+                  </div>
+                  <div class="rounded-2xl p-4 bg-neutral-50">
+                    <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Ingreso</p>
+                    <p class="mt-1 text-sm font-medium text-neutral-900">11 Abr 2026</p>
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Partes</p>
+                  <div class="mt-3 space-y-3">
+                    <div class="flex items-center justify-between rounded-2xl border px-4 py-3 border-neutral-200 bg-white">
+                      <div class="flex items-center gap-3">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100">
+                          <iconify-icon icon="solar:user-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+                        </div>
+                        <div>
+                          <p class="text-sm font-medium text-neutral-950">María Rodríguez</p>
+                          <p class="text-xs text-neutral-500">Parte actora</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between rounded-2xl border px-4 py-3 border-neutral-200 bg-white">
+                      <div class="flex items-center gap-3">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100">
+                          <iconify-icon icon="solar:buildings-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+                        </div>
+                        <div>
+                          <p class="text-sm font-medium text-neutral-950">Seguros del Sur</p>
+                          <p class="text-xs text-neutral-500">Parte demandada</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Observaciones</p>
+                  <div class="mt-3 rounded-2xl border p-4 border-amber-200 bg-amber-50">
+                    <p class="text-sm leading-6 text-neutral-700">
+                      Se detectaron inconsistencias entre el domicilio legal informado en la carátula y el domicilio consignado en el cuerpo principal del escrito. También se requiere validar la fecha exacta de notificación.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <p class="text-xs font-medium uppercase tracking-wide text-neutral-500">Línea de tiempo</p>
+                  <div class="mt-3 space-y-4">
+                    <div class="flex gap-3">
+                      <div class="mt-1 h-2.5 w-2.5 rounded-full bg-neutral-900"></div>
+                      <div>
+                        <p class="text-sm font-medium text-neutral-900">Caso generado automáticamente</p>
+                        <p class="text-xs text-neutral-500">11 Abr 2026 · 09:14</p>
+                      </div>
+                    </div>
+                    <div class="flex gap-3">
+                      <div class="mt-1 h-2.5 w-2.5 rounded-full bg-amber-500"></div>
+                      <div>
+                        <p class="text-sm font-medium text-neutral-900">Asignado a revisión jurídica</p>
+                        <p class="text-xs text-neutral-500">11 Abr 2026 · 09:26</p>
+                      </div>
+                    </div>
+                    <div class="flex gap-3">
+                      <div class="mt-1 h-2.5 w-2.5 rounded-full bg-sky-600"></div>
+                      <div>
+                        <p class="text-sm font-medium text-neutral-900">Observación de datos detectada</p>
+                        <p class="text-xs text-neutral-500">11 Abr 2026 · 09:41</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <button class="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-xs font-medium bg-neutral-950 text-white hover:bg-neutral-800">
+                    <iconify-icon icon="solar:pen-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+                    Editar expediente
+                  </button>
+                  <button class="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-xs font-medium border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50">
+                    <iconify-icon icon="solar:document-text-linear" width="18" height="18" style="stroke-width:1.5;"></iconify-icon>
+                    Ver documento
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border shadow-sm border-neutral-200 bg-white">
+              <div class="border-b px-5 py-4 border-neutral-200">
+                <h2 class="text-lg font-semibold text-neutral-950">Panel de extracción</h2>
+                <p class="mt-1 text-sm text-neutral-600">Campos detectados desde el PDF</p>
+              </div>
+              <div class="p-5">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-neutral-50">
+                    <span class="text-sm text-neutral-700">N° expediente</span>
+                    <span class="text-sm font-medium text-neutral-950">Detectado</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-neutral-50">
+                    <span class="text-sm text-neutral-700">Partes identificadas</span>
+                    <span class="text-sm font-medium text-neutral-950">2/2</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-neutral-50">
+                    <span class="text-sm text-neutral-700">Fechas relevantes</span>
+                    <span class="text-sm font-medium text-neutral-950">5</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-2xl px-4 py-3 bg-neutral-50">
+                    <span class="text-sm text-neutral-700">Juzgado / fuero</span>
+                    <span class="text-sm font-medium text-neutral-950">Reconocido</span>
+                  </div>
+                </div>
+
+                <div class="mt-5 rounded-2xl border p-4 border-neutral-200 bg-neutral-950 text-white">
+                  <p class="text-sm font-medium">Estado del análisis</p>
+                  <p class="mt-2 text-xs leading-6 text-neutral-300">
+                    Extracción completada con confianza alta. Se recomienda validación manual del domicilio legal y de la fecha de notificación.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+</body></html>

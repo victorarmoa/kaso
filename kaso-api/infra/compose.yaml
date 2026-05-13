@@ -1,0 +1,107 @@
+name: kaso-dev
+
+networks:
+  kaso-net:
+    driver: bridge
+
+volumes:
+  pg_data:
+  pdf_data:
+
+services:
+  postgres:
+    image: postgres:16
+    networks:
+      - kaso-net
+    environment:
+      POSTGRES_DB: kaso
+      POSTGRES_USER: kaso
+      POSTGRES_PASSWORD: kaso
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kaso -d kaso"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - kaso-net
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile.dev
+    networks:
+      - kaso-net
+    environment:
+      PORT: 3010
+      DATABASE_URL: postgresql://kaso:kaso@postgres:5432/kaso?schema=public
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-secret
+      STORAGE_DIR: /data/pdfs
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+    ports:
+      - "3010:3010"
+    volumes:
+      - pdf_data:/data/pdfs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    build:
+      context: ../../kaso-worker
+      dockerfile: Dockerfile.dev
+    networks:
+      - kaso-net
+    environment:
+      DATABASE_URL: postgresql://kaso:kaso@postgres:5432/kaso?schema=public
+      REDIS_URL: redis://redis:6379
+      STORAGE_DIR: /data/pdfs
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-kaso-495414}
+      GOOGLE_CLOUD_LOCATION: ${GOOGLE_CLOUD_LOCATION:-us-central1}
+      # Dev local (compose): credencial por archivo montado (evita pegar JSON en env vars)
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/gcp-sa.json
+      # Opcional (prod): SA como JSON string (si se usa, main.ts escribe a /tmp)
+      # GOOGLE_APPLICATION_CREDENTIALS_JSON: ${GOOGLE_APPLICATION_CREDENTIALS_JSON}
+    volumes:
+      - pdf_data:/data/pdfs
+      - ../../kaso-worker/src/ai/kaso-495414-e19064371e41.json:/run/secrets/gcp-sa.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  web:
+    build:
+      context: ../../kaso-web
+      dockerfile: Dockerfile.dev
+    networks:
+      - kaso-net
+    environment:
+      # Importante: esto corre en el navegador (host), no dentro del contenedor.
+      # Por eso debe apuntar al puerto publicado en localhost.
+      VITE_API_URL: http://localhost:3010
+      CHOKIDAR_USEPOLLING: "true"
+      CHOKIDAR_INTERVAL: "1000"
+    ports:
+      - "5180:5180"
+    volumes:
+      - ../../kaso-web:/app
+      - /app/node_modules
+    depends_on:
+      api:
+        condition: service_started

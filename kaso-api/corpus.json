@@ -1,0 +1,222 @@
+[
+  {
+    "id": "001",
+    "archivo": "doc1695788782.pdf",
+    "cedula": {
+      "numeroCedula": "26000103039143",
+      "fechaEmision": "2026-02-10",
+      "destinatario": "ANGEL SEBASTIAN YOCCA",
+      "domicilio": "20238462712",
+      "tipoDomicilio": "ELECTRONICO",
+      "tribunal": "JUZGADO FEDERAL DE CORDOBA 3",
+      "secretaria": null,
+      "expediente": "30/2016",
+      "caratula": "HEREDIA, JUAN DOMINGO c/ ESTADO NACIONAL - MINIST. DE DEFENSA - FUERZA AEREA ARGENTINA s/SUPLEMENTOS FUERZAS ARMADAS Y DE SEGURIDAD",
+      "firmante": "REGINA URIBURU, SECRETARIA DE JUZGADO",
+      "textoCedula": "se ha dictado la siguiente resolución"
+    },
+    "estructura": {
+      "cantidadPaginas": 3,
+      "paginasCedula": [1],
+      "paginasBlanco": [2],
+      "paginaInicioResolucion": 3,
+      "tieneResolucionEmbebida": true,
+      "tieneEscritos": false,
+      "notaEstructural": "Página 2 en blanco. Resolución en página 3."
+    },
+    "resolucion": {
+      "tipoResolucion": "DECRETO",
+      "subtipoResolucion": "PROVIDENCIA_SIMPLE",
+      "tipoTribunal": "JUZGADO",
+      "instancia": "PRIMERA",
+      "firmante": "REGINA URIBURU - SECRETARIA",
+      "textoCompleto": "Por recibido. Agréguese el informe remitido mediante Deox por la Gerencia de Retiros y Pensiones del Instituto de Ayuda Financiera para pago de Retiros y Pensiones Militares, con noticia a las partes.",
+      "resumen": "El juzgado ordena agregar el informe enviado por la Gerencia de Retiros y Pensiones del IAF mediante sistema Deox, con noticia a las partes. Es una providencia de mero trámite.",
+      "implicaAccion": true,
+      "urgencia": "BAJA",
+      "plazoDetectado": null,
+      "riesgoProcesal": "BAJO",
+      "recomendacion": "Tomar conocimiento del informe del IAF incorporado al expediente. No requiere acción urgente, pero conviene descargar y revisar el contenido del informe para evaluar si afecta la estrategia del caso.",
+      "palabrasClave": ["informe", "IAF", "Deox", "noticia a las partes"]
+    },
+    "notas": "Decreto de mero trámite. El texto del DECRETO es muy breve (2 líneas). Caso testigo para la regla: si texto_resolucion < 50 palabras y no contiene plazo ni intimación → no invocar LLM, clasificar directamente como BAJA/BAJO.",
+    "bugReportado": {
+      "descripcion": "Campo crítico faltante: expediente",
+      "causa": "El expediente en la cédula aparece como '30 / 2016' (número corto + espacios alrededor del slash). El regex del CedulaParser falla porque exige mínimo 4 dígitos antes del slash (ej: \\d{4,}\\/\\d{4}) y no tolera espacios alrededor del slash.",
+      "textoEnDocumento": "Expte Nro. 30 / 2016",
+      "textoEnResolucion": "30/2016",
+      "diferenciaCon002": "PEDROZO tiene 'Expte Nro. 9865 / 2020' — 4 dígitos antes del slash, por eso matchea. HEREDIA tiene solo 2 dígitos ('30') — no matchea.",
+      "fix": "Ver sección CedulaParser en asistente_juridico_v2.md — reemplazar regex por /Expte\\.?\\s*Nro\\.?\\s*(\\d+)\\s*\\/\\s*(\\d{4})/i y normalizar resultado eliminando espacios."
+    }
+  },
+  {
+    "id": "002",
+    "archivo": "doc1696543947.pdf",
+    "cedula": {
+      "numeroCedula": "26000103065946",
+      "fechaEmision": "2026-02-10",
+      "destinatario": "ANGEL SEBASTIAN YOCCA",
+      "domicilio": "20238462712",
+      "tipoDomicilio": "ELECTRONICO",
+      "tribunal": "CAMARA FEDERAL DE CORDOBA - SALA B",
+      "secretaria": null,
+      "expediente": "9865/2020",
+      "caratula": "PEDROZO, WILSON ROSIER JOSE Y OTRO c/ MINISTERIO DE DEFENSA - ESTADO NACIONAL s/SUPLEMENTOS FUERZAS ARMADAS Y DE SEGURIDAD",
+      "firmante": "NESTOR JOSE OLMOS, SECRETARIO DE CAMARA",
+      "textoCedula": "Según copia que se acompaña."
+    },
+    "estructura": {
+      "cantidadPaginas": 7,
+      "paginasCedula": [1],
+      "paginasBlanco": [2],
+      "paginaInicioResolucion": 3,
+      "tieneResolucionEmbebida": true,
+      "tieneEscritos": false,
+      "notaEstructural": "Página 2 en blanco. Sentencia de Cámara en páginas 3 a 7. Documento extenso con análisis jurídico detallado. Firmado por 3 jueces de Cámara y Secretario."
+    },
+    "resolucion": {
+      "tipoResolucion": "AUTO",
+      "subtipoResolucion": "SENTENCIA_CAMARA",
+      "tipoTribunal": "CAMARA",
+      "instancia": "SEGUNDA",
+      "firmante": "LILIANA NAVARRO / ABEL G. SANCHEZ TORRES / GRACIELA S. MONTESI - JUECES DE CAMARA",
+      "textoCompleto": "Sentencia de la Sala B de la Cámara Federal de Córdoba que resuelve: I) Confirmar la regulación de honorarios del Juzgado Federal Nº2 de Córdoba (25/03/2025) en favor del Dr. Uriel Alberto Sansón (29,91 UMA, equivalente a $2.022.873,12). II) Costas por su orden. III) Recordar obligación del juzgado de controlar Tasa de Justicia. IV) Protocolícese.",
+      "resumen": "La Cámara Federal Sala B confirma la regulación de honorarios fijada en primera instancia. Rechaza el agravio del letrado sobre el valor UMA aplicado, sosteniendo que corresponde tomar el vigente al momento de la regulación impugnada ($67.632). Determina que la base de 85,25 UMA corresponde a la escala 18%-24% del art. 21 Ley 27.423, resultando 26,52 UMA finales. Por reformatio in peius se confirma el monto original de 29,91 UMA. Costas por su orden.",
+      "implicaAccion": true,
+      "urgencia": "MEDIA",
+      "plazoDetectado": null,
+      "riesgoProcesal": "MEDIO",
+      "recomendacion": "Notificar al cliente que la Cámara confirmó la regulación de honorarios. Evaluar si interponer Recurso Extraordinario Federal ante la CSJN (se hizo reserva en instancia anterior). Controlar que la resolución quede firme o definir estrategia recursiva dentro de los plazos procesales aplicables (10 días hábiles desde notificación). Verificar el punto III sobre Tasa de Justicia.",
+      "palabrasClave": ["honorarios", "UMA", "regulación", "confirmación", "apelación", "reformatio in peius", "Ley 27.423"]
+    },
+    "notas": "Caso importante para el corpus: sentencia de Cámara (segunda instancia). Estructura muy diferente al juzgado: voto de 3 jueces, considerandos extensos. El texto de la cédula solo dice 'Según copia que se acompaña.' — la resolución completa está en las páginas siguientes. Debe invocarse LLM por ser AUTO con impacto económico y procesal relevante."
+  },
+  {
+    "id": "003",
+    "archivo": "doc1694984908.pdf",
+    "cedula": {
+      "numeroCedula": "26000102963179",
+      "fechaEmision": "2026-02-07",
+      "destinatario": "ANGEL SEBASTIAN YOCCA - ESTADO NACIONAL-MINISTERIO DE DEFENSA",
+      "domicilio": "20238462712",
+      "tipoDomicilio": "ELECTRONICO",
+      "tribunal": "JUZGADO FEDERAL DE CORDOBA 2 - SECRETARÍA LABORAL Y PREVISIONAL",
+      "secretaria": "SECRETARÍA LABORAL Y PREVISIONAL",
+      "expediente": "43869/2016",
+      "caratula": "AVILA, JULIAN BERNARDO EDUARDO Y OTROS c/ ESTADO NACIONAL-MINISTERIO DE DEFENSA s/VARIOS",
+      "firmante": "20141506553 - DANIEL ANIBAL COBOS PORTA",
+      "textoCedula": "F.A.A. *Honorarios primera etapa del proceso (ley 21.839) $ 53.099,73 [...] Notifíquese.-"
+    },
+    "estructura": {
+      "cantidadPaginas": 4,
+      "paginasCedula": [1],
+      "paginasBlanco": [],
+      "paginaInicioResolucion": 2,
+      "tieneResolucionEmbebida": true,
+      "tieneEscritos": false,
+      "notaEstructural": "La página 1 incluye parte del texto de la resolución transcripto en la cédula (los montos de la FAA). La resolución completa está en páginas 2-4."
+    },
+    "resolucion": {
+      "tipoResolucion": "AUTO",
+      "subtipoResolucion": "AUTO_INTERLOCUTORIO",
+      "tipoTribunal": "JUZGADO",
+      "instancia": "PRIMERA",
+      "firmante": "VDC (vocal del juzgado)",
+      "textoCompleto": "Resolución aclaratoria que discrimina los honorarios del letrado de la parte actora entre FAA (4% de la base) e IAF (96%). IAF: $1.274.933,70 + 183,20 UMA + 33,6% segunda instancia + 5 UMA post-sentencia. FAA: $53.099,73 + 7,64 UMA + 1,4% segunda instancia.",
+      "resumen": "El juzgado aclara la distribución de honorarios del letrado de la parte actora entre los dos organismos obligados (FAA e IAF), discriminando montos precisos para cada uno. La FAA representa el 4% de la base arancelaria. La resolución responde a una objeción de la FAA ante el riesgo de doble previsión presupuestaria.",
+      "implicaAccion": true,
+      "urgencia": "MEDIA",
+      "plazoDetectado": null,
+      "riesgoProcesal": "BAJO",
+      "recomendacion": "Verificar que ambos organismos (FAA e IAF) reciban la notificación con los montos discriminados. Controlar que la previsión presupuestaria se realice por los importes correctos. El pago en UMA bajo Ley 27.423 es cancelatorio solo si se abona al valor vigente al momento del efectivo pago — monitorear valor UMA al momento de cada pago.",
+      "palabrasClave": ["honorarios", "FAA", "IAF", "distribución", "UMA", "Ley 27.423", "Ley 21.839", "previsión presupuestaria"]
+    },
+    "notas": "Caso testigo para resolución aclaratoria con contenido económico significativo. La cédula transcribe parcialmente el texto de la resolución (montos de FAA). Debe invocarse LLM."
+  },
+  {
+    "id": "004",
+    "archivo": "doc1695659142.pdf",
+    "cedula": {
+      "numeroCedula": "26000103030319",
+      "fechaEmision": "2026-02-09",
+      "destinatario": "ANGEL SEBASTIAN YOCCA - ESTADO NACIONAL - MINISTERIO DE DEFENSA - FAA",
+      "domicilio": "20238462712",
+      "tipoDomicilio": "ELECTRONICO",
+      "tribunal": "JUZGADO FEDERAL DE CORDOBA 1 - SECRETARÍA FISCAL",
+      "secretaria": "SECRETARÍA FISCAL",
+      "expediente": "33755/2015",
+      "caratula": "TABERNERO, JUAN DEMETRIO Y OTROS c/ ESTADO NACIONAL - MINISTERIO DE DEFENSA - FAA s/SUPLEMENTOS FUERZAS ARMADAS Y DE SEGURIDAD",
+      "firmante": "20180141899 - FELIX EDUARDO JUAREZ",
+      "textoCedula": "se ha dictado la siguiente resolución"
+    },
+    "estructura": {
+      "cantidadPaginas": 7,
+      "paginasCedula": [1],
+      "paginasBlanco": [],
+      "paginaInicioResolucion": 2,
+      "tieneResolucionEmbebida": true,
+      "tieneEscritos": true,
+      "paginasEscritos": [3, 4, 5, 6, 7],
+      "notaEstructural": "Página 2: DECRETO judicial. Página 3: comprobante bancario BNA (imagen). Páginas 4-7: escrito del letrado Dr. Juárez con denuncia de pago incompleto, planilla actualizada y solicitud de transferencia. El bloque de resolución judicial es SOLO la página 2. Las páginas 3-7 son documentación adjunta."
+    },
+    "resolucion": {
+      "tipoResolucion": "DECRETO",
+      "subtipoResolucion": "DECRETO_CON_TRASLADO",
+      "tipoTribunal": "JUZGADO",
+      "instancia": "PRIMERA",
+      "firmante": "JGP",
+      "textoCompleto": "Ordena transferencia bancaria de $64.892.079,41 desde cuenta judicial al Dr. Félix Eduardo Juárez (CBU 0110213230021399812697). Corre traslado al IAF por 15 días por denuncia de pago incompleto, requiriendo planillas de sumas no liquidadas.",
+      "resumen": "El juzgado ordena dos cosas: 1) transferir al letrado la suma depositada por el IAF ($64.892.079,41) desde la cuenta judicial, y 2) correr traslado al IAF por 15 días por la denuncia de pago incompleto presentada por el Dr. Juárez, requiriendo planillas de diferencias.",
+      "implicaAccion": true,
+      "urgencia": "ALTA",
+      "plazoDetectado": "15 días (traslado al IAF)",
+      "riesgoProcesal": "MEDIO",
+      "recomendacion": "Acción inmediata requerida: 1) Verificar que el BNA ejecute la transferencia y acredite documentalmente el cumplimiento. 2) El IAF debe contestar el traslado dentro de los 15 días hábiles desde la notificación. Controlar vencimiento del plazo. Si el IAF no contesta, solicitar que se tenga por no contestado y avanzar con la ejecución del saldo de $13.085.779,38.",
+      "palabrasClave": ["transferencia", "BNA", "traslado", "IAF", "15 días", "pago incompleto", "planillas", "honorarios"]
+    },
+    "notas": "Caso importante: el decreto tiene dos partes con consecuencias diferentes. El extractor debe separar la resolución judicial (pág 2) de los escritos del letrado (págs 4-7) y del comprobante bancario (pág 3). Las páginas 3-7 NO son resoluciones judiciales. Urgencia ALTA por el plazo de 15 días."
+  },
+  {
+    "id": "005",
+    "archivo": "doc1695663503.pdf",
+    "cedula": {
+      "numeroCedula": "26000103031159",
+      "fechaEmision": "2026-02-09",
+      "destinatario": "DOMINGA DEL CARMEN MAZZAFORTE - ESTADO NACIONAL-FAA",
+      "domicilio": "27111939816",
+      "tipoDomicilio": "ELECTRONICO",
+      "tribunal": "JUZGADO FEDERAL DE CORDOBA 3 - SECRETARIA CIVIL",
+      "secretaria": "SECRETARIA CIVIL",
+      "expediente": "31060014/2011",
+      "caratula": "FLORES, JOSE HERNAN Y OTROS c/ ESTADO NACIONAL-FAA s/SUPLEMENTOS FUERZAS ARMADAS Y DE SEGURIDAD",
+      "firmante": "20180141899 - FELIX EDUARDO JUAREZ",
+      "textoCedula": "se ha dictado la siguiente resolución"
+    },
+    "estructura": {
+      "cantidadPaginas": 4,
+      "paginasCedula": [1],
+      "paginasBlanco": [],
+      "paginaInicioResolucion": 2,
+      "tieneResolucionEmbebida": true,
+      "tieneEscritos": true,
+      "paginasEscritos": [3, 4],
+      "notaEstructural": "Página 2: DECRETO judicial muy breve. Páginas 3-4: escrito del letrado Dr. Juárez solicitando intimación y embargo + planilla de honorarios de segunda instancia. El bloque de resolución judicial es SOLO la página 2."
+    },
+    "resolucion": {
+      "tipoResolucion": "DECRETO",
+      "subtipoResolucion": "DECRETO_CON_TRASLADO",
+      "tipoTribunal": "JUZGADO",
+      "instancia": "PRIMERA",
+      "firmante": "MIGUEL HUGO VACA NARVAJA - JUEZ FEDERAL / MCA",
+      "textoCompleto": "Proveyendo al escrito presentado por el Dr. Juárez: de la planilla de honorarios formulada, traslado a la contraria por el término de ley.",
+      "resumen": "El juez corre traslado a la contraparte (Estado Nacional-FAA) de la planilla de honorarios presentada por el Dr. Juárez, por el término de ley (5 días hábiles según art. 150 CPCCN).",
+      "implicaAccion": true,
+      "urgencia": "ALTA",
+      "plazoDetectado": "5 días hábiles (término de ley para contestar planilla)",
+      "riesgoProcesal": "MEDIO",
+      "recomendacion": "Acción urgente: la FAA/Estado Nacional tiene 5 días hábiles desde notificada para contestar la planilla de honorarios. Si no contesta en término, el letrado puede solicitar que se apruebe sin objeciones. Controlar vencimiento del plazo. Revisar la planilla presentada por el Dr. Juárez (honorarios de 1ª y 2ª instancia + contestación de REX) para evaluar si impugnar o consentir los montos.",
+      "palabrasClave": ["traslado", "planilla de honorarios", "término de ley", "5 días", "FAA"]
+    },
+    "notas": "Decreto brevísimo (1 oración). Sin embargo implica acción urgente por el plazo de 5 días. Las páginas 3-4 son el escrito del letrado que motivó el decreto — NO son parte de la resolución judicial. Segundo caso testigo de DECRETO_CON_TRASLADO, junto con el 004."
+  }
+]

@@ -1,0 +1,11 @@
+{
+    "name": "kaso",
+    "private": true,
+    "scripts": {
+        "dev": "echo \"Use multirepo: cd kaso-api/infra && podman compose up -d --build\"",
+        "dev:web": "echo \"cd kaso-web && npm run dev\"",
+        "dev:api": "echo \"cd kaso-api/infra && podman compose up -d --build\"",
+        "dev:worker": "echo \"cd kaso-api/infra && podman compose up -d --build\""
+    },
+    "devDependencies": {}
+}

@@ -1,0 +1,127 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  assignedCases Case[]      @relation("AssignedUser")
+  caseEvents    CaseEvent[] @relation("EventActor")
+  deadlines     CaseDeadline[] @relation("DeadlineCreator")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+model Case {
+  id                      String       @id @default(uuid())
+  expediente              String       @unique
+  caratula                String
+  juzgado                 String
+  estado                  CaseStatus   @default(INGRESADO)
+  urgencia                UrgencyLevel @default(NORMAL)
+  assignedUserId          String?
+  proximoPlazo            DateTime?
+  extractedData           Json?
+  extractedSchemaVersion  String?
+  sourceFileKey           String?
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @updatedAt
+
+  // Relations
+  assignedUser User?          @relation("AssignedUser", fields: [assignedUserId], references: [id])
+  events       CaseEvent[]
+  deadlines    CaseDeadline[]
+
+  @@index([estado])
+  @@index([urgencia])
+  @@index([assignedUserId])
+  @@index([proximoPlazo])
+}
+
+enum CaseStatus {
+  INGRESADO
+  EN_REVISION
+  EN_GESTION
+  CERRADO
+}
+
+enum UrgencyLevel {
+  VENCIDO
+  HOY
+  MANANA
+  PROXIMOS_7
+  NORMAL
+}
+
+model CaseEvent {
+  id        String   @id @default(uuid())
+  caseId    String
+  actorId   String?
+  type      EventType
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  // Relations
+  case  Case  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actor User? @relation("EventActor", fields: [actorId], references: [id])
+
+  @@index([caseId])
+  @@index([createdAt])
+}
+
+enum EventType {
+  CREATED
+  CLAIMED
+  UNCLAIMED
+  STATUS_CHANGED
+  DATA_UPDATED
+  DEADLINE_ADDED
+  DEADLINE_REMOVED
+  COMMENT_ADDED
+}
+
+model CaseDeadline {
+  id             String        @id @default(uuid())
+  caseId         String
+  type           DeadlineType  @default(VENCIMIENTO)
+  dueAt          DateTime
+  timezone       String        @default("America/Argentina/Buenos_Aires")
+  label          String
+  sourceSnippet  String?
+  sourcePage     Int?
+  confidence     Float?
+  createdByUserId String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  // Relations
+  case      Case  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("DeadlineCreator", fields: [createdByUserId], references: [id])
+
+  @@index([caseId])
+  @@index([dueAt])
+}
+
+enum DeadlineType {
+  VENCIMIENTO
+  AUDIENCIA
+  OTRO
+}
